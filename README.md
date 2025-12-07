@@ -1,99 +1,82 @@
-TruEstate RMS
+# TruEstate - RMS
 
-A modern Retail Management System built to efficiently process, search, filter, and analyze 830K+ transactions with high performance and a seamless UI.
+A modern retail sales management system for tracking and analyzing 830K+ transactions with advanced search, filtering, sorting, and pagination.
 
-Tech Stack
-Layer	Technology
-Frontend	React, Tailwind CSS, TanStack Query, Recharts
-Backend	Node.js, Express.js, Mongoose
-Database	MongoDB Atlas
-Search System
 
-The search engine supports:
+## Tech Stack
 
-Full-text matching on Customer Name, Phone Number, and Product Name
+| Layer | Technology |
+|-------|------------|
+| Frontend | React, Tailwind CSS, TanStack Query, Recharts |
+| Backend | Node.js, Express.js, Mongoose |
+| Database | MongoDB Atlas |
 
-Case-insensitive regex queries
+## Search Implementation
 
-Works together with filtering and sorting
+- Full-text search on **Customer Name**, **Phone Number**, and **Product Name**
+- Case-insensitive regex matching
+- Works alongside filters and sorting
+- Debounced input for performance
 
-Debounced input for optimized performance
+## Filter Implementation
 
-Filtering System
+Multi-select filters with independent and combined operation:
+- **Customer Region** - North, South, East, West
+- **Gender** - Male, Female
+- **Age Range** - Numeric range slider
+- **Product Category** - All product categories
+- **Tags** - Product tags (top 20)
+- **Payment Method** - UPI, Credit Card, Debit Card, Cash, Net Banking
+- **Order Status** - Completed, Pending, Cancelled, Returned
+- **Delivery Type** - Standard, Express, Same-day
+- **Date Range** - Start and end date pickers
+- **Amount Range** - Transaction amount slider
 
-Supports multi-select and combined filtering across:
+## Sorting Implementation
 
-Region: North, South, East, West
+Sortable columns with ascending/descending toggle:
+- **Date** (Default: Newest First)
+- **Customer Name** (A-Z / Z-A)
+- **Amount** (High to Low / Low to High)
+- **Transaction ID**
 
-Gender: Male, Female
+Sorting preserves active search and filter states.
 
-Age Range: Adjustable numeric range
+## Pagination Implementation
 
-Product Category: All available categories
+- **10 items per page**
+- Next/Previous navigation
+- Page number display with total count
+- Retains active search, filter, and sort states
+- URL-based pagination for shareable links
 
-Tags: Top 20 frequently used tags
+## Setup Instructions
 
-Payment Method: UPI, Credit/Debit Card, Cash, Net Banking
-
-Order Status: Completed, Pending, Cancelled, Returned
-
-Delivery Type: Standard, Express, Same-Day
-
-Date Range: Start/End date selection
-
-Amount Range: Slider-based transaction amount filtering
-
-Sorting Options
-
-Columns support ascending/descending sorting:
-
-Date (default: newest first)
-
-Customer Name (A-Z / Z-A)
-
-Amount (High→Low / Low→High)
-
-Transaction ID
-
-Sorting remains consistent with active filters and search values.
-
-Pagination
-
-Displays 10 results per page
-
-Includes next/previous controls
-
-Shows current page and total available results
-
-Fully compatible with search, filters, and sorting
-
-URL-based pagination for shareable filtered states
-
-Setup Guide
+```bash
 # Backend setup
 cd backend
 npm install
-cp .env.example .env       # add your MongoDB URI
-npm run seed               # populate database
-npm run dev                # starts backend on port 5000
+cp .env.example .env   # Add MONGODB_URI
+npm run seed           # Seed database
+npm run dev            # Starts on port 5000
 
 # Frontend setup (new terminal)
 cd frontend
 npm install
-npm run dev                # starts frontend on port 5173
+npm run dev            # Starts on port 5173
+```
 
+Open **http://localhost:5173**
 
-Visit: http://localhost:5173
+## Environment Variables
 
-Environment Variables
-
-Create backend/.env:
-
+Create `backend/.env`:
+```env
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/truestate
 PORT=5000
+```
 
-Limitations
+## Limitations
 
-MongoDB Atlas free tier provides 512MB storage (supports ~830K of 1M seeded transactions).
-
-CSV export supports a maximum of 50,000 records per export.
+- MongoDB Atlas Free Tier: 512MB limit (~830K of 1M records)
+- CSV Export: Max 50K records per export
