@@ -1,8 +1,7 @@
-# TruEstate - Retail Sales Management System
+# TruEstate - RMS
 
 A modern retail sales management system for tracking and analyzing 830K+ transactions with advanced search, filtering, sorting, and pagination.
 
-![TruEstate Dashboard](frontend/public/image.png)
 
 ## Tech Stack
 
