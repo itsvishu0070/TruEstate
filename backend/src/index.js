@@ -11,9 +11,11 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/truestate';
 
 // Middleware
-app.use(cors({
-    origin: 'https://truestate-1-wtpl.onrender.com'
-}));
+app.use(
+  cors({
+    origin: "https://truestate1.onrender.com",
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
